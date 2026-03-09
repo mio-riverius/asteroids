@@ -1,4 +1,5 @@
 import pygame
+from player import Player
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
 
@@ -10,8 +11,18 @@ def main():
     
     pygame.init()
 
+    ## tamaño pantalla
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
+    ## jugador (ubicacion)
+    player = Player( SCREEN_WIDTH / 2 , SCREEN_HEIGHT / 2)
+
+    ## reloj para fijar FPS
+    clock = pygame.time.Clock()
+    ## delta time (tiempo de espera)
+    dt = 0
+
+    ## loop infinito del juego
     while True:
 
         ## funcion de logger
@@ -25,9 +36,16 @@ def main():
         ## base pantalla negra
         screen.fill("black")
 
+        ## aqui va el jugador
+
+        player.draw(screen)
+
         ## refresca pantalla
         pygame.display.flip()
 
+
+        ## tick espera el tiempo requerido, y retorna el tiempo que pasó, divide en 1000 para convertir de milisec a sec
+        dt = clock.tick(60) / 1000
 
 
 
