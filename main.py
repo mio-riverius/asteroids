@@ -1,7 +1,10 @@
 import pygame
+import sys
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
-from logger import log_state
+from logger import log_state, log_event
 
 def main():
 
@@ -22,9 +25,13 @@ def main():
     ## se definen grupos para iterar sobre todos en vez de uno por uno
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
 
     Player.containers = (updatable, drawable)
+    Asteroid.containers = (asteroids, updatable, drawable)
+    AsteroidField.containers = (updatable) ## no es un asteroide en si, pero si se actualiza
 
+    asteroid_field = AsteroidField()
 
      ## jugador (ubicacion)
     player = Player( SCREEN_WIDTH / 2 , SCREEN_HEIGHT / 2)
@@ -47,6 +54,12 @@ def main():
         ## llenar pantalla con cosas
 
         updatable.update(dt)
+
+        for asteroid in asteroids:
+            if player.collides_with(asteroid):
+                log_event("player_hit")
+                print ("Game over!")
+                sys.exit()
 
         for item in drawable:
             item.draw(screen)
