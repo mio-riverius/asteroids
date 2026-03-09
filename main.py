@@ -14,13 +14,21 @@ def main():
     ## tamaño pantalla
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
-    ## jugador (ubicacion)
-    player = Player( SCREEN_WIDTH / 2 , SCREEN_HEIGHT / 2)
-
     ## reloj para fijar FPS
     clock = pygame.time.Clock()
     ## delta time (tiempo de espera)
     dt = 0
+
+    ## se definen grupos para iterar sobre todos en vez de uno por uno
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
+
+
+     ## jugador (ubicacion)
+    player = Player( SCREEN_WIDTH / 2 , SCREEN_HEIGHT / 2)
+    
 
     ## loop infinito del juego
     while True:
@@ -36,11 +44,14 @@ def main():
         ## base pantalla negra
         screen.fill("black")
 
-        ## aqui va el jugador
+        ## llenar pantalla con cosas
 
-        player.draw(screen)
+        updatable.update(dt)
 
-        ## refresca pantalla
+        for item in drawable:
+            item.draw(screen)
+
+        ## refresca pantalla --- render
         pygame.display.flip()
 
 
